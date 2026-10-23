@@ -41,6 +41,11 @@ pub enum SupportedSched {
     Reevdf,
     Rlocal,
     Rvtime,
+    /// Kestrel's hint-driven fork of scx_layered. It takes its layer
+    /// configuration as an argument, so the config module gives every mode
+    /// the shipped layers file.
+    #[serde(rename = "scx_kestrel")]
+    Kestrel,
 }
 
 impl SupportedSched {
@@ -65,6 +70,7 @@ impl SupportedSched {
             SupportedSched::Reevdf => "scx_reevdf",
             SupportedSched::Rlocal => "scx_rlocal",
             SupportedSched::Rvtime => "scx_rvtime",
+            SupportedSched::Kestrel => "scx_kestrel",
             SupportedSched::Rusty => "scx_rusty",
         }
     }
@@ -93,6 +99,7 @@ impl fmt::Debug for SupportedSched {
             SupportedSched::Reevdf => "Reevdf",
             SupportedSched::Rlocal => "Rlocal",
             SupportedSched::Rvtime => "Rvtime",
+            SupportedSched::Kestrel => "Kestrel",
         })
     }
 }
@@ -143,6 +150,7 @@ impl FromStr for SupportedSched {
             "scx_reevdf" => Ok(SupportedSched::Reevdf),
             "scx_rlocal" => Ok(SupportedSched::Rlocal),
             "scx_rvtime" => Ok(SupportedSched::Rvtime),
+            "scx_kestrel" => Ok(SupportedSched::Kestrel),
             "scx_rusty" => Ok(SupportedSched::Rusty),
             _ => Err(anyhow::anyhow!("{scx_name} is not supported")),
         }
@@ -514,4 +522,11 @@ mod tests {
             "scx_mine"
         );
     }
+    #[test]
+    fn kestrel_round_trips_through_every_representation() {
+        let parsed = "scx_kestrel".parse::<SupportedSched>().unwrap();
+        assert_eq!(parsed, SupportedSched::Kestrel);
+        assert_eq!(parsed.as_str(), "scx_kestrel");
+    }
+
 }
