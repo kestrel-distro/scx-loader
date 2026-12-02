@@ -44,7 +44,6 @@ pub enum SupportedSched {
     /// Kestrel's hint-driven fork of scx_layered. It takes its layer
     /// configuration as an argument, so the config module gives every mode
     /// the shipped layers file.
-    #[serde(rename = "scx_kestrel")]
     Kestrel,
 }
 
