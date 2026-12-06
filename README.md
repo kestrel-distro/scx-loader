@@ -2,21 +2,30 @@
 
 This fork registers `scx_kestrel` in the loader's closed `SupportedSched` list
 so `scx_loader`/`scxctl` can start, switch and restore it. Kestrel packages it
-as `scx-tools-kestrel` (`packaging/arch`), which `provides`/`conflicts`
+as `scx-tools-kestrel` 1.1.3 (`packaging/arch`), which `provides`/`conflicts`
 `scx-tools`.
 
-The Kestrel loader config passes the baked layer file for every mode:
+`scx_kestrel` is the default scheduler of the session. The Kestrel loader
+config (`/etc/scx_loader/config.toml`) names it and passes the baked layer file
+for every mode:
 
 ```toml
+default_sched = "scx_kestrel"
+
 [scheds.scx_kestrel]
 auto_mode = ["f:/usr/share/scx_kestrel/kestrel-layers.json"]
 gaming_mode = ["f:/usr/share/scx_kestrel/kestrel-layers.json"]
 lowlatency_mode = ["f:/usr/share/scx_kestrel/kestrel-layers.json"]
 powersave_mode = ["f:/usr/share/scx_kestrel/kestrel-layers.json"]
+server_mode = ["f:/usr/share/scx_kestrel/kestrel-layers.json"]
 ```
 
-`scx_bpfland` remains the default scheduler until the bench justifies changing
-it. Upstream `sched-ext/scx-loader` content follows.
+The payload drives it through `kestrel scx` (`status`, `list`, `start`,
+`switch`, `stop`, `restore`, `restart`), a thin wrapper over `scxctl`. The
+`scx_bpfland` vs `scx_kestrel` A/B in `kestrel-bench` is what keeps the default
+honest; `scx_bpfland` remains installed as the fallback.
+
+Upstream `sched-ext/scx-loader` content follows.
 
 ---
 
